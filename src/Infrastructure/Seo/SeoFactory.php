@@ -16,7 +16,6 @@ final readonly class SeoFactory
     public const string ROUTE_BAND_SHOW = 'band_show';
     public const string TRANSL_KEY_TITLE = '.title';
     public const string TRANSL_KEY_DESC = '.description';
-    public const string TITLE_SUFFIX = ' – Panel Production';
 
     public function __construct(
         private TranslatorInterface $translator,
@@ -69,10 +68,10 @@ final readonly class SeoFactory
             'band_show.title',
             ['name' => $name],
             self::DEFAULT_DOMAIN
-        ) . self::TITLE_SUFFIX;
+        );
 
         $description = $this->translator->trans(
-            'band_show.description',
+            '' === $list ? 'band_show.description_without_styles' : 'band_show.description',
             ['name' => $name, 'styles' => $list],
             self::DEFAULT_DOMAIN
         );

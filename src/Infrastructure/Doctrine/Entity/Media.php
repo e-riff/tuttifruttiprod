@@ -57,6 +57,30 @@ class Media implements IdentifiableInterface, TimestampableInterface
         return $this->link;
     }
 
+    public function getWebUrl(): ?string
+    {
+        if (null === $this->link) {
+            return null;
+        }
+
+        if (preg_match('~^https?://~i', $this->link) && filter_var($this->link, FILTER_VALIDATE_URL)) {
+            return $this->link;
+        }
+
+        // Older social links sometimes contain only the profile name.
+        if (!preg_match('/^@?[a-zA-Z0-9_][a-zA-Z0-9_.]*$/D', $this->link)) {
+            return null;
+        }
+
+        $profile = ltrim($this->link, '@');
+
+        return match ($this->mediaType) {
+            MediaTypeEnum::FACEBOOK => "https://www.facebook.com/{$profile}",
+            MediaTypeEnum::INSTAGRAM => "https://www.instagram.com/{$profile}",
+            default => null,
+        };
+    }
+
     public function setLink(?string $link): self
     {
         $this->link = $link;

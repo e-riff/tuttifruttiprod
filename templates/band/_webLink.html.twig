@@ -1,0 +1,9 @@
+<span>
+    <i class="{{ mediaIcons[webLink.mediaType.name] }}"></i> -
+    {% set url = webLink.webUrl %}
+    {% if url %}
+        <a href="{{ url }}" target="_blank" rel="noopener">{{ url }}</a>
+    {% else %}
+        {{ webLink.link }}
+    {% endif %}
+</span>

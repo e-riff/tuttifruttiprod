@@ -13,6 +13,7 @@ use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\UrlType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints as Assert;
 
 class MediaLinkType extends AbstractType
 {
@@ -21,6 +22,7 @@ class MediaLinkType extends AbstractType
         $builder
             ->add('link', UrlType::class, [
                 'sanitize_html' => true,
+                'constraints' => [new Assert\NotBlank(), new Assert\Url()],
                 'label' => 'form.admin.full_link',
                 'attr' => ['placeholder' => 'https://www.perdu.com'],
             ])

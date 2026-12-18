@@ -24,6 +24,9 @@ DirectoryIndex index.php
 
     RewriteEngine On
 
+    RewriteCond %{HTTP_HOST} ^www\.panelproduction\.fr(?::[0-9]+)?$ [NC]
+    RewriteRule ^ https://panelproduction.fr%{REQUEST_URI} [R=301,L,NE]
+
     RewriteCond %{HTTPS} off
     RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 

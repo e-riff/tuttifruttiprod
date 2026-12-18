@@ -65,6 +65,12 @@ class SitemapController extends AbstractController
                 'priority' => '0.8',
             ],
             [
+                'loc' => $this->generateUrl('band_index', [], UrlGeneratorInterface::ABSOLUTE_URL),
+                'lastmod' => (new DateTimeImmutable())->format('Y-m-d'),
+                'changefreq' => 'weekly',
+                'priority' => '0.8',
+            ],
+            [
                 'loc' => $this->generateUrl('musician_index', [], UrlGeneratorInterface::ABSOLUTE_URL),
                 'lastmod' => (new DateTimeImmutable())->format('Y-m-d'),
                 'changefreq' => 'monthly',

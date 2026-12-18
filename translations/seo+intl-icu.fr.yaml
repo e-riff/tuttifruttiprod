@@ -13,6 +13,7 @@ band_index:
 band_show:
   title:       "{name} – Panel Production"
   description: "Découvrez {name}, groupe de {styles} : biographie, photos et prochaines dates."
+  description_without_styles: "Découvrez {name} sur Panel Production, avec sa biographie, ses photos et ses prochaines dates de concert."
 
 musician_index:
   title:       "Découvrez nos musiciens – Panel Production"

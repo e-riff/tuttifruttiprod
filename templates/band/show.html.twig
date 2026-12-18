@@ -43,10 +43,7 @@
                         <ul>
                             {% for webLink in band.medias|filter(link => link.mediaType in linksType) %}
                                 <li class="d-flex justify-content-between">
-                            <span>
-                            <i class="{{ mediaIcons[webLink.mediaType.name] }}"></i> - <a href="{{ webLink.link }}"
-                                                                                          target="_blank">{{ webLink.link }}</a>
-                            </span>
+                                    {% include 'band/_webLink.html.twig' with {webLink: webLink, mediaIcons: mediaIcons} only %}
                                 </li>
                             {% endfor %}
                         </ul>
